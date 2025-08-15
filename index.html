@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MintStore - Cửa Hàng Thời Trang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="logo"></span>
+        <h1>MintStore</h1>
+      </a>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Tìm kiếm sản phẩm...">
+      </div>
+      <div class="category-filter">
+        <select id="category">
+          <option value="all">Tất cả</option>
+          <option value="áo">Áo</option>
+          <option value="quần">Quần</option>
+          <option value="giày">Giày</option>
+          <option value="phụ kiện">Phụ kiện</option>
+        </select>
+      </div>
+      <button id="cartBtn" class="cart-btn" aria-label="Mở giỏ hàng">
+        🛒 <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Chào mừng đến MintStore ✨</h2>
+        <p>Mẫu shop thời trang với giao diện hiện đại, tìm kiếm, lọc và giỏ hàng thông minh.</p>
+        <button id="demoAdd" class="btn">Thêm sản phẩm ngẫu nhiên</button>
+        <button id="reset" class="btn secondary">Xoá giỏ hàng</button>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section>
+      <h2>Sản phẩm</h2>
+      <small id="count" class="muted"></small>
+      <div id="grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="drawer" class="cart-drawer" aria-hidden="true">
+    <header class="cart-header">
+      <h3>Giỏ hàng</h3>
+      <button id="closeDrawer" class="close-btn">✖</button>
+    </header>
+    <div id="cartList" class="cart-list"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Tạm tính:</span>
+        <strong id="subtotal">0₫</strong>
+      </div>
+      <button id="checkout" class="btn">Thanh toán</button>
+    </div>
+  </aside>
+
+  <!-- Template sản phẩm -->
+  <template id="cardTpl">
+    <article class="product-card">
+      <img alt="" />
+      <div class="product-info">
+        <h3 class="name"></h3>
+        <p class="category muted"></p>
+        <div class="price"></div>
+        <div class="qty-control">
+          <button class="dec">−</button>
+          <input class="num" type="number" min="1" value="1" />
+          <button class="inc">＋</button>
+        </div>
+        <button class="btn add">Thêm vào giỏ</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
